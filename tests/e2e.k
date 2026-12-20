@@ -14,5 +14,18 @@ fn main() {
     var st_txt = config_editorconfig::Style { .. };
     assert(config_editorconfig::resolve_style(st_txt, cfg, "notes.txt") == 0);
     assert(st_txt.indent_size == 4 && st_txt.matched_sections == 1);
+
+    // Exact filename section, malformed syntax, invalid style/size/eol & diagnostics
+    assert(config_editorconfig::resolve_style(st_txt, "[Makefile]\nindent_style = tab\n", "Makefile") == 0 && st_txt.indent_style[..] == "tab");
+    assert(config_editorconfig::resolve_style(st_bad, "[unclosed\n", "a.k") == 1);
+    assert(config_editorconfig::resolve_style(st_bad, "[*]\nno_equals\n", "a.k") == 1);
+    assert(config_editorconfig::resolve_style(st_bad, "[*]\nindent_style = bad\n", "a.k") == 2);
+    assert(config_editorconfig::resolve_style(st_bad, "[*]\nindent_size = \n", "a.k") == 3);
+    assert(config_editorconfig::resolve_style(st_bad, "[*]\nindent_size = ab\n", "a.k") == 3);
+    assert(config_editorconfig::resolve_style(st_bad, "[*]\nend_of_line = bad\n", "a.k") == 4);
+    assert(config_editorconfig::editorconfig_diagnostic(0) == "ok");
+    assert(config_editorconfig::editorconfig_diagnostic(1) == "invalid_section");
+    assert(config_editorconfig::editorconfig_diagnostic(2) == "invalid_indent_style");
+    assert(config_editorconfig::editorconfig_diagnostic(4) == "invalid_eol");
     print("E2E OK");
 }

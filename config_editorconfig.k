@@ -1,0 +1,87 @@
+namespace config_editorconfig;
+
+import std;
+import .internal.core;
+
+struct Style {
+    indent_style:     u8[..15] = "space",
+    indent_size:      i64      = 4,
+    end_of_line:      u8[..7]  = "lf",
+    is_root:          bool     = false,
+    matched_sections: i64      = 0,
+}
+
+fn editorconfig_diagnostic(rc: i64) -> const u8[:] {
+    if rc == 0 {
+        return "ok";
+    }
+    if rc == 1 {
+        return "invalid_section";
+    }
+    if rc == 2 {
+        return "invalid_indent_style";
+    }
+    if rc == 3 {
+        return "invalid_indent_size";
+    }
+    return "invalid_eol";
+}
+
+fn resolve_style(out: Style&, cfg: const u8[:], filename: const u8[:]) -> i64 {
+    var next = Style { .. };
+    var in_section = false;
+    var active = false;
+    for raw in split(cfg, '\n') {
+        let line = core::trim_line(raw);
+        if line.len == 0 || line[0] == 35 || line[0] == 59 {
+            continue;
+        }
+        if line[0] == 91 {
+            if line.len < 3 || line[line.len - 1] != 93 {
+                return 1;
+            }
+            let pat = line[1..line.len - 1];
+            in_section = true;
+            active = core::section_matches(pat, filename);
+            if active {
+                next.matched_sections += 1;
+            }
+            continue;
+        }
+        let k_raw, v_raw, ok = split_once(line, '=');
+        if !ok {
+            return 1;
+        }
+        let k = core::trim_line(k_raw);
+        let v = core::trim_line(v_raw);
+        if !in_section && k == "root" {
+            next.is_root = v == "true";
+            continue;
+        }
+        if !active {
+            continue;
+        }
+        if k == "indent_style" {
+            if v != "space" && v != "tab" {
+                return 2;
+            }
+            next.indent_style = v;
+        } else if k == "indent_size" {
+            let size, ok_n = core::parse_pos_int(v);
+            if !ok_n {
+                return 3;
+            }
+            if size < 1 || size > 16 {
+                return 3;
+            }
+            next.indent_size = size;
+        } else if k == "end_of_line" {
+            if v != "lf" && v != "crlf" && v != "cr" {
+                return 4;
+            }
+            next.end_of_line = v;
+        }
+    }
+    out = next;
+    return 0;
+}

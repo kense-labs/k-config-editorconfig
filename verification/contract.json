@@ -1,0 +1,8 @@
+{
+  "scope": ".editorconfig 规则匹配与样式解析，支持 [*] 与 *.ext 段匹配、indent_style/indent_size/end_of_line 覆盖及非法值校验。",
+  "domain": "覆盖不同文件扩展名、合法/非法 indent_style 与 indent_size 范围共 32 组样本。",
+  "mutant": [
+    "if size < 1 || size > 16 {",
+    "if size < 0 || size > 16 {"
+  ]
+}

@@ -1,4 +1,4 @@
-namespace core;
+namespace config_editorconfig_core;
 
 import std;
 

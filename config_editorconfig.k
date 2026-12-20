@@ -1,7 +1,7 @@
 namespace config_editorconfig;
 
 import std;
-import .internal.core;
+import .internal.config_editorconfig_core;
 
 struct Style {
     indent_style:     u8[..15] = "space",
@@ -32,7 +32,7 @@ fn resolve_style(out: Style&, cfg: const u8[:], filename: const u8[:]) -> i64 {
     var in_section = false;
     var active = false;
     for raw in split(cfg, '\n') {
-        let line = core::trim_line(raw);
+        let line = config_editorconfig_core::trim_line(raw);
         if line.len == 0 || line[0] == 35 || line[0] == 59 {
             continue;
         }
@@ -42,7 +42,7 @@ fn resolve_style(out: Style&, cfg: const u8[:], filename: const u8[:]) -> i64 {
             }
             let pat = line[1..line.len - 1];
             in_section = true;
-            active = core::section_matches(pat, filename);
+            active = config_editorconfig_core::section_matches(pat, filename);
             if active {
                 next.matched_sections += 1;
             }
@@ -52,8 +52,8 @@ fn resolve_style(out: Style&, cfg: const u8[:], filename: const u8[:]) -> i64 {
         if !ok {
             return 1;
         }
-        let k = core::trim_line(k_raw);
-        let v = core::trim_line(v_raw);
+        let k = config_editorconfig_core::trim_line(k_raw);
+        let v = config_editorconfig_core::trim_line(v_raw);
         if !in_section && k == "root" {
             next.is_root = v == "true";
             continue;
@@ -67,7 +67,7 @@ fn resolve_style(out: Style&, cfg: const u8[:], filename: const u8[:]) -> i64 {
             }
             next.indent_style = v;
         } else if k == "indent_size" {
-            let size, ok_n = core::parse_pos_int(v);
+            let size, ok_n = config_editorconfig_core::parse_pos_int(v);
             if !ok_n {
                 return 3;
             }

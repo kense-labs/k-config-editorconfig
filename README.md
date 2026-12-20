@@ -1,6 +1,6 @@
 # k-config-editorconfig
 
-K0217 · 编辑器配置解析 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0217 · 编辑器配置解析 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 .editorconfig 规则匹配与样式解析，支持 [*] 与 *.ext 段匹配、indent_style/indent_size/end_of_line 覆盖及非法值校验。
 
@@ -11,7 +11,7 @@ K0217 · 编辑器配置解析 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import config_editorconfig;`：
 
 ```sh
-k add kense-labs/k-config-editorconfig --version "^0.1.0"
+k add kense-labs/k-config-editorconfig --version "^0.1.1"
 k lock
 k audit
 ```

@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `36cc0de4b64093c3fedb6141fa9267d33aa44a9d`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `14184a6f277090835968b5f32b499531afab931b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为.editorconfig 规则匹配与样式解析，支持 [*] 与 *.ext 段匹配、indent_style/indent_size/end_of_line 覆盖及非法值校验。
 - [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 18 个，为假的有 14 个。
 - 输入边界为覆盖不同文件扩展名、合法/非法 indent_style 与 indent_size 范围共 32 组样本。

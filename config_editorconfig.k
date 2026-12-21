@@ -11,7 +11,7 @@ struct Style {
     matched_sections: i64      = 0,
 }
 
-fn editorconfig_diagnostic(rc: i64) -> const u8[:] {
+inline fn editorconfig_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 {
         return "ok";
     }

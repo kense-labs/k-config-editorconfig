@@ -3,7 +3,11 @@
 建议导入名为 `config_editorconfig`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-resolve_style(input, options) -> Result
+resolve_style(out, cfg, filename) -> i64
+default_style() -> Style
+uses_tabs(st) -> bool
+eol_bytes(st) -> const u8[:]
+is_root_config(cfg) -> bool
 editorconfig_diagnostic(error) -> Diagnostic
 ```
 

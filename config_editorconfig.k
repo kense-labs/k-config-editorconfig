@@ -11,6 +11,41 @@ struct Style {
     matched_sections: i64      = 0,
 }
 
+inline fn default_style() -> Style {
+    return Style { .. };
+}
+
+inline fn uses_tabs(st: Style&) -> bool {
+    return st.indent_style[..] == "tab";
+}
+
+inline fn eol_bytes(st: Style&) -> const u8[:] {
+    if st.end_of_line[..] == "crlf" {
+        return "\r\n";
+    }
+    if st.end_of_line[..] == "cr" {
+        return "\r";
+    }
+    return "\n";
+}
+
+inline fn is_root_config(cfg: const u8[:]) -> bool {
+    for raw in split(cfg, '\n') {
+        let line = config_editorconfig_core::trim_line(raw);
+        if line.len == 0 || line[0] == 35 || line[0] == 59 {
+            continue;
+        }
+        if line[0] == 91 {
+            return false;
+        }
+        let k_raw, v_raw, ok = split_once(line, '=');
+        if ok && config_editorconfig_core::trim_line(k_raw) == "root" {
+            return config_editorconfig_core::trim_line(v_raw) == "true";
+        }
+    }
+    return false;
+}
+
 inline fn editorconfig_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 {
         return "ok";

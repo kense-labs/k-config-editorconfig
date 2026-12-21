@@ -21,11 +21,11 @@ fn main() {
                     cfg.append(if eol_ok == 1 { "lf" } else { "bad" });
                     let fname = if ext_match == 1 { "app.k" } else { "app.md" };
                     let expected = if ext_match == 0 { true } else { style_idx == 0 && (sz_idx == 1 || sz_idx == 2) && eol_ok == 1 };
-                    var st = config_editorconfig::Style { .. };
+                    var st = config_editorconfig::default_style();
                     let rc = config_editorconfig::resolve_style(st, cfg[..], fname);
                     let actual = rc == 0;
                     let post = if expected {
-                        st.indent_size == (if ext_match == 1 { sz_want } else { 4 })
+                        st.indent_size == (if ext_match == 1 { sz_want } else { 4 }) && !config_editorconfig::uses_tabs(st) && config_editorconfig::eol_bytes(st) == "\n"
                     } else {
                         rc != 0
                     };
@@ -35,4 +35,5 @@ fn main() {
             }
         }
     }
+    law(idx, true, config_editorconfig::is_root_config("root = true\n[*]\n"), !config_editorconfig::is_root_config("[*]\nroot = true\n"));
 }

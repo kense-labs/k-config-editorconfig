@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `6a93d2bdf82ec321e9a97dff27b1ec3387639aa8`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `edcaf0c0a1a94fe797a748b4dcfcf40e3563508e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为.editorconfig 规则匹配与样式解析，支持 [*] 与 *.ext 段匹配、indent_style/indent_size/end_of_line 覆盖及非法值校验。
-- [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 18 个，为假的有 14 个。
+- [独立判据及枚举](model.k) 生成 33 个观察值，期望为真的有 19 个，为假的有 14 个。
 - 输入边界为覆盖不同文件扩展名、合法/非法 indent_style 与 indent_size 范围共 32 组样本。
-- 契约文件 SHA-256 为 `ebc7a72ebb20d8d6252c8de94187b7aa9ffa620cd39040bca04646a2978525f8`。
+- 契约文件 SHA-256 为 `212456b90175126c6f10e8165bd96e010722ffa44081a750de5516a9d647eab0`。
 
 ## 结果
 
 ```text
-states: 63 generated, 32 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=31 Evaluate=31
-VERDICT: PASS
 states: 65 generated, 33 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=32 Evaluate=32
+VERDICT: PASS
+states: 67 generated, 34 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=33 Evaluate=33
 VERDICT: PASS
 ```
 
